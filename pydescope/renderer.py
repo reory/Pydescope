@@ -5,11 +5,15 @@ from pyvis.network import Network
 MAX_NODES_DEFAULT = 200
 
 class PyVisRenderer:
+    """Render dependency graphs as interactive HTML visualisations."""
+  
     def __init__(self, graph, max_nodes: int = MAX_NODES_DEFAULT):
         self.graph = graph
         self.max_nodes = max_nodes
 
     def render(self, output_path="pydescope.html"):
+      """Generate an interactive HTML dependency graph."""
+
       node_count = self.graph.number_of_nodes()
       edge_count = self.graph.number_of_edges()
 

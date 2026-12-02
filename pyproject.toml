@@ -7,13 +7,28 @@ license = { text = "MIT" }
 authors = [
     { name = "Roy Peters", email = "reory35@hotmail.com" }
 ]
-keywords = ["static analysis", "dependency graph", "python", "networkx", "pyvis", "architecture"]
-requires-python = ">=3.9"
+keywords = [
+    "static analysis",
+    "dependency graph",
+    "python",
+    "networkx",
+    "pyvis",
+    "architecture",
+]
+requires-python = ">=3.12"
 
 dependencies = [
+    "click>=8.0",
     "networkx>=3.0",
     "pyvis>=0.3.2",
-    "click>=8.0"
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.0.0",
+    "pytest>=8.0.0",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.14.0",
 ]
 
 [project.urls]
@@ -25,4 +40,14 @@ pydescope = "pydescope.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--cov=pydescope",
+    "--cov-report=term-missing",
+]
 

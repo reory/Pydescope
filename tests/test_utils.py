@@ -8,7 +8,7 @@ from pydescope.utils import (
 )
 
 def test_setup_logging_and_get_logger():
-    """Verify that logger setup initializes configuration and 
+    """Verify that logger setup initialises configuration and 
     retrieves a logger instance.
     """
 
@@ -19,7 +19,7 @@ def test_setup_logging_and_get_logger():
     assert logger.name == "test_suite_logger"
 
 def test_normalise_module_name():
-    """Verify paths with Unix, Windows slashes, and extensions normalize correctly."""
+    """Verify paths with Unix, Windows slashes, and extensions normalise correctly."""
 
     assert normalise_module_name("pydescope/cli.py") == "pydescope.cli"
     assert normalise_module_name("pydescope\\parser.py") == "pydescope.parser"

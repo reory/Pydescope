@@ -23,6 +23,7 @@ from .utils import get_logger, setup_logging
     help="Abort rendering if node count exceeds this limit"
 )
 def main(path, out, verbose, max_nodes):
+    """Analyse project imports and generate a dependency graph."""
     
     # Initialise logging first!
     log_level = logging.DEBUG if verbose else logging.INFO

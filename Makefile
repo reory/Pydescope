@@ -2,31 +2,38 @@ TARGET ?= .
 OUTPUT ?= graph.html
 EXCLUDE ?= venv,__pycache__
 
-.PHONY: install run run-out run-exclude clean
+.PHONY: install run run-out run-exclude clean test test-cov lint
 
 install:
-	@pip install -e .
+	@uv sync
 
 run:
-	@pydescope $(TARGET)
+	@uv run pydescope $(TARGET)
 
 run-out:
-	@pydescope $(TARGET) --output $(OUTPUT)
+	@uv run pydescope $(TARGET) --output $(OUTPUT)
 
 run-exclude:
-	@pydescope $(TARGET) --exclude $(EXCLUDE)
-
-clean:
-	@powershell -Command "Get-ChildItem -Recurse -Directory -Filter '__pycache__' | Remove-Item -Recurse -Force"
-	@powershell -Command "Remove-Item -Force *.html -ErrorAction SilentlyContinue"
-
-
-.PHONY: test test-cov
+	@uv run pydescope $(TARGET) --exclude $(EXCLUDE)
 
 test:
-	@pytest tests/
+	@uv run pytest
 
 test-cov:
-	@pytest --cov=pydescope tests/ --cov-report=term-missing
+	@uv run pytest --cov=pydescope --cov-report=term-missing
+
+lint:
+	@uv run ruff check .
+
+clean:
+	# Remove Python bytecode caches
+	@powershell -Command "Get-ChildItem -Recurse -Directory -Filter '__pycache__' | Remove-Item -Recurse -Force"
+	
+	# Remove generated reports
+	@powershell -Command "Remove-Item -Force *.html -ErrorAction SilentlyContinue"
+	
+	# Remove coverage artifacts
+	@powershell -Command "Remove-Item -Recurse -Force htmlcov -ErrorAction SilentlyContinue"
+	@powershell -Command "Remove-Item -Force .coverage -ErrorAction SilentlyContinue"
 
 

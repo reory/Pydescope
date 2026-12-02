@@ -8,10 +8,13 @@ from .utils import get_logger, is_internal_import, normalise_module_name
 logger = get_logger(__name__)
 
 class ImportParser:
+    """Parse Python modules and extract import relationships."""
+
     def __init__(self, root: Path):
         self.root = root
 
     def parse_file(self, file_path: Path, package: str = ""):
+        """Extract internal imports from a Python file."""
         
         logger.debug(f"Parsing imports in: {file_path}") # Log every turn
         try:

@@ -13,7 +13,7 @@ def test_renderer_happy_path(tmp_path):
     
     output_html = tmp_path / "test_output.html"
     
-    # Initialize renderer well under default max limit
+    # Initialise renderer well under default max limit
     renderer = PyVisRenderer(graph=g, max_nodes=5)
     result_path = renderer.render(output_path=str(output_html))
     

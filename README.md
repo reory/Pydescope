@@ -53,7 +53,7 @@ Pydescope is a static analysis tool that visualizes the internal structure of Py
 
 ## 🏗️ Project Architecture
 
-```python
+```plaintext
 pydescope/
 ├── .gitignore               # Standard git ignore rules
 ├── pyproject.toml           # Build system and dependency configuration
@@ -98,7 +98,7 @@ pydescope/
 Clone your repository (or navigate to the project folder):
 
 - Prerequisites
-Before running Pydescope, ensure you have Python 3.10 or higher installed.
+Before running Pydescope, ensure you have Python 3.12 or higher installed.
 
 ```Bash
 git clone https://github.com/reory/pydescope
@@ -108,8 +108,7 @@ cd pydescope
 This installs the dependencies and allows you to run the pydescope command directly.
 
 ```Bash
-pip install -e .
-pip install -r requirements.txt
+uv sync
 ```
 ### How to Run
 Once installed, you can run Pydescope from your terminal.
@@ -149,7 +148,7 @@ The generated HTML file includes advanced JavaScript-based controls located in t
 Run the test suite:
 
 ```bash
-pytest
+uv run pytest
 ```
 
 Run linting:

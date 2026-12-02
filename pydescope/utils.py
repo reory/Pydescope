@@ -19,11 +19,14 @@ def setup_logging(level=logging.INFO):
     )
 
 def get_logger(name: str):
+    """Return a logger with the specified name."""
+
     return logging.getLogger(name)
     
 
 def normalise_module_name(path: str) -> str:
     """Convert a file path like 'pydescope\\cli.py' into 'pydescope.cli'"""
+
     return path.replace("/", ".").replace("\\", ".").replace(".py", "")
 
 
@@ -34,6 +37,7 @@ def is_internal_import(import_name: str, project_root: Path) -> bool:
       - module files:   api/routes.py
       - packages:       api/__init__.py
     """
+
     parts = import_name.split(".")
 
     # Check for a plain module file e.g pydescope/parser.py
